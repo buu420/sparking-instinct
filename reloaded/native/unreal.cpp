@@ -330,7 +330,7 @@ ObjectRef Unreal::game_singleton()
 {
     const auto owner = capture(engine_);
     if (!is_a(owner, find_class("GameEngine"))) return {};
-    constexpr std::size_t singleton_offset = 0x310; // Native Korat singleton accessor, 14245f8e0
+    constexpr std::size_t singleton_offset = 0x310; // Native Korat singleton accessor, 142473890
     const auto singleton = capture(read<Address>(owner.address + singleton_offset).value_or(0));
     return is_a(singleton, find_class("KoratGameSingleton")) ? singleton : ObjectRef{};
 }

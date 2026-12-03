@@ -1,10 +1,10 @@
 Sparking Instinct is a screen reader mod for **DRAGON BALL: Sparking! ZERO**. The release includes the native Reloaded II reader, Prism, and Buu420's audio descriptions for the opening and post-tutorial movie.
 
-Version 0.2.7 fixes the F9 dialogue filter. In filtered mode, a caption whose matching game voice is playing is skipped automatically. The reader briefly waits for a matching voice to start and reads the caption if playback fails. Text-only story lines and captions without a confirmed voice still read.
+Version 0.2.8 restores the reader on Steam build 26908194. It updates the native startup and reader bindings for the game update, including the fighter lookup and the HUD's player-side mapping.
 
 The reader captures visible menu changes, selections, and reader speech automatically. The log records subtitle filter decisions and silent roster states. F4 is optional. The reader keeps recent diagnostics across restarts.
 
-The release supports **Windows x64, Steam build 24953175 (game version 3022.021.003.012.015)**.
+The release supports **Windows x64, Steam build 26908194**.
 
 - **Amethyst**. Select **Sparking Instinct** from Buu420 on the Stable channel. Close the game before installing, updating, or uninstalling. [Buu420 catalog](https://github.com/buu420/buu-s-mods)
 - **Windows ZIP**. Close the game and extract the ZIP. Run `Install.cmd` to install or `Uninstall.cmd` to remove the mod. If you have a standalone preview, use its uninstaller first.

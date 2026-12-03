@@ -16,17 +16,17 @@ constexpr auto guide_paint_interval = std::chrono::milliseconds{160};
 
 // These widget inputs and the side remap are pinned to the executable hash in
 // executable.cpp. The setters and HUD update were traced in Ghidra.
-constexpr std::size_t display_sides_swapped = 0x70d; // 1427185b0, 142725920
-constexpr std::size_t hp_value = 0x488;              // USSHPGauge::SetHP, 1427211d0
-constexpr std::size_t sp_value = 0x49c;              // USSSPGauge::SetSPGaugeValue, 142721f90
-constexpr std::size_t sp_segment = 0x490;            // USSSPGauge::SetMaxValue, 142721d80
-constexpr std::size_t stock_count = 0x4ac;           // USSBlastGauge::SetStockCount, 1427225c0
-constexpr std::size_t sparking_child = 0x458;        // HUD follows the bound inner widget, 142725240/142725920
-constexpr std::size_t sparking_mode = 0x488;         // USSSparkingGauge::ChangeSparkingActive, 141fd6dd0
-constexpr std::size_t sparking_capacity = 0x500;     // USSSparkingGauge::SetMaxValue, 142721e40
-constexpr std::size_t sparking_fill = 0x504;         // USSSparkingGauge::SetSparkingChargeValue, 1427224b0
-constexpr std::size_t clock_seconds = 0x3e8;          // USSBattleTimer digit update, 1427350b0
-constexpr std::size_t clock_limit = 0x3f0;            // USSBattleTimer digit limit, 1427350b0
+constexpr std::size_t display_sides_swapped = 0x715; // 14272d670, 14273b750
+constexpr std::size_t hp_value = 0x488;              // USSHPGauge::SetHP, 142736e00
+constexpr std::size_t sp_value = 0x49c;              // USSSPGauge::SetSPGaugeValue, 142737c30
+constexpr std::size_t sp_segment = 0x490;            // USSSPGauge::SetMaxValue, 142737a20
+constexpr std::size_t stock_count = 0x4ac;           // USSBlastGauge::SetStockCount, 142738260
+constexpr std::size_t sparking_child = 0x458;        // HUD follows the bound inner widget, 14273b070
+constexpr std::size_t sparking_mode = 0x488;         // HUD sets the inner widget mode, 14273b070
+constexpr std::size_t sparking_capacity = 0x500;     // USSSparkingGauge::SetMaxValue, 142737ae0
+constexpr std::size_t sparking_fill = 0x504;         // USSSparkingGauge::SetSparkingChargeValue, 142738150
+constexpr std::size_t clock_seconds = 0x3e8;          // USSBattleTimer digit update, 142750a70
+constexpr std::size_t clock_limit = 0x3f0;            // USSBattleTimer digit limit, 142750a70
 
 struct VisibleWidgets {
     GameReader& game;

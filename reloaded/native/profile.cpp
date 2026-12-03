@@ -6,16 +6,16 @@
 
 namespace sparking {
 namespace {
-constexpr Address process_event_rva = 0x2e82e90;
-constexpr Address find_rva = 0x2eaa760;
-constexpr Address get_objects_rva = 0x2eb3980;
-constexpr Address weak_serial_rva = 0x2e95690;
-constexpr Address text_string_rva = 0x2c3c040;
-constexpr Address text_key_rva = 0x2c3d590;
-constexpr Address voice_component_rva = 0x2485480;
-constexpr Address destroy_text_rva = 0x2e99710;
-constexpr Address free_rva = 0x2c07d10;
-constexpr Address character_record_rva = 0x204bd10;
+constexpr Address process_event_rva = 0x2eb3230;
+constexpr Address find_rva = 0x2edab00;
+constexpr Address get_objects_rva = 0x2ee3d20;
+constexpr Address weak_serial_rva = 0x2ec5a30;
+constexpr Address text_string_rva = 0x2c6c3b0;
+constexpr Address text_key_rva = 0x2c6d900;
+constexpr Address voice_component_rva = 0x2499430;
+constexpr Address destroy_text_rva = 0x2ec9ab0;
+constexpr Address free_rva = 0x2c38080;
+constexpr Address character_record_rva = 0x20590a0;
 
 template<std::size_t N>
 bool bytes_match(Address base, Address rva, const std::uint8_t (&expected)[N])
@@ -35,7 +35,7 @@ bool bound_image(Address base)
     if (!pe || pe->Signature != IMAGE_NT_SIGNATURE ||
         pe->FileHeader.Machine != IMAGE_FILE_MACHINE_AMD64 ||
         pe->OptionalHeader.Magic != IMAGE_NT_OPTIONAL_HDR64_MAGIC ||
-        pe->OptionalHeader.SizeOfImage != 0x957f000) return false;
+        pe->OptionalHeader.SizeOfImage != 0x9600000) return false;
 
     return bytes_match(base, tick_rva,
                        {0x48,0x8b,0xc4,0x44,0x88,0x40,0x18,0x53,0x57,0x41,0x54,0x41,0x56,0x48,0x81,0xec}) &&
@@ -46,7 +46,8 @@ bool bound_image(Address base)
            bytes_match(base, find_rva,
                        {0x48,0x8b,0xc4,0x48,0x89,0x58,0x08,0x48,0x89,0x68,0x18,0x48,0x89,0x70,0x20}) &&
            bytes_match(base, get_objects_rva,
-                       {0x48,0x83,0xec,0x48,0x48,0x8d,0x44,0x24,0x58,0x48,0x89,0x54,0x24,0x58}) &&
+                       {0x48,0x83,0xec,0x48,0x48,0x8d,0x44,0x24,0x58,0x48,0x89,0x54,0x24,0x58,
+                        0x48,0x89,0x44,0x24,0x38,0x48,0x8d,0x54,0x24,0x30,0x48,0x8d,0x05,0xb1,0xca,0xff,0xff}) &&
            bytes_match(base, weak_serial_rva,
                        {0x40,0x57,0x48,0x83,0xec,0x20,0x4c,0x8b,0xc9,0x3b,0x51,0x24}) &&
            bytes_match(base, text_string_rva,
@@ -60,17 +61,17 @@ bool bound_image(Address base)
 EngineApi engine_api(Address base)
 {
     EngineApi api{};
-    api.object_array = base + 0x88191a0;
-    api.name_pool = base + 0x8779ac0;
-    api.name_ready = base + 0x877983d;
-    api.object_class_slot = base + 0x87f50f8;
-    api.gc_active = base + 0x88162ab;
-    api.saving_package = base + 0x8818cd8;
-    api.text_vtable = base + 0x6e2b5e0;
+    api.object_array = base + 0x8891aa0;
+    api.name_pool = base + 0x87f23c0;
+    api.name_ready = base + 0x87f213d;
+    api.object_class_slot = base + 0x886d9f8;
+    api.gc_active = base + 0x888ebab;
+    api.saving_package = base + 0x88915d8;
+    api.text_vtable = base + 0x6e95fd0;
     api.code_begin = base + 0x1000;
-    api.code_end = base + 0x6234997;
+    api.code_end = base + 0x628d6e7;
     // The chart and RT overview use different keys in this build's selection context.
-    api.episode_selection_slot = base + 0x870d9e0;
+    api.episode_selection_slot = base + 0x8785278;
     api.find = reinterpret_cast<decltype(api.find)>(base + find_rva);
     api.objects = reinterpret_cast<decltype(api.objects)>(base + get_objects_rva);
     api.serial = reinterpret_cast<decltype(api.serial)>(base + weak_serial_rva);
@@ -88,7 +89,7 @@ EngineApi engine_api(Address base)
     api.free = reinterpret_cast<decltype(api.free)>(base + free_rva);
     if (bytes_match(base, character_record_rva,
                     {0x48,0x89,0x5c,0x24,0x10,0x57,0x48,0x83,0xec,0x20,0x48,0x8b,0x1a,
-                     0x48,0x8b,0xf9,0x8b,0x81,0x58,0x06}))
+                     0x48,0x8b,0xf9,0x8b,0x81,0x60,0x06}))
         api.character_record = reinterpret_cast<decltype(api.character_record)>(base + character_record_rva);
     return api;
 }

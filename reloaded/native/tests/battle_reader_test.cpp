@@ -219,8 +219,9 @@ int main()
     data(player).outer = level;
     data(enemy).outer = level;
 
-    // Logical Player 2 is mapped into the first displayed gauge by the game's HUD.
-    store(instance, 0x70d, std::uint8_t{1});
+    // Build 26908194 uses 0x715 to map logical Player 2 to the first gauge.
+    store(instance, 0x70d, std::uint8_t{0});
+    store(instance, 0x715, std::uint8_t{1});
     const auto main = add("SSMainGauge");
     const auto hp = add("SSHPGauge");
     const auto image = add("Image");

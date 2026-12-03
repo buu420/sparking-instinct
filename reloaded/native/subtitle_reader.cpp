@@ -55,7 +55,7 @@ Voice inspect_voice(GameReader& game, ObjectRef voice_manager, std::uint32_t han
 
 std::string conversation_suffix(GameReader& game, ObjectRef controller, std::string_view key)
 {
-    // The tick at 1421ed710 selects its row from the persistent level's
+    // The tick at 142202020 selects its row from the persistent level's
     // BattleConversationData. Only inspect the current, matching caption.
     auto& engine = game.engine();
     const auto level = game.object(world_of(game, controller), "PersistentLevel");
@@ -74,7 +74,7 @@ std::string conversation_suffix(GameReader& game, ObjectRef controller, std::str
 Voice conversation_voice(GameReader& game, ObjectRef controller, ObjectRef voices, std::string_view key)
 {
     const auto suffix = conversation_suffix(game, controller, key);
-    // 1421fc270 considers the direct handle and the conversation's weak sound actors.
+    // 142210910 considers the direct handle and the conversation's weak sound actors.
     const auto handle = read<std::uint32_t>(controller.address + 0xd28).value_or(0);
     auto current = inspect_voice(game, voices, handle, key, true, suffix);
     if (current.playback == Playback::playing) return current;
@@ -175,7 +175,7 @@ Voice SubtitleReader::voice(const SubtitleLine& line, Clock::time_point now)
     if (!engine.is_a(instance, engine.find_class("SSGameInstance")))
         return {Playback::none, "game instance unavailable"};
 
-    // 14245f8e0 resolves the engine's Korat game singleton. The dialogue
+    // 142473890 resolves the engine's Korat game singleton. The dialogue
     // playback paths use its reflected SoundPlayer, independently of the world.
     const auto manager = game_.object(engine.game_singleton(), "SoundPlayer");
     if (!engine.is_a(manager, engine.find_class("SSSoundManager")))

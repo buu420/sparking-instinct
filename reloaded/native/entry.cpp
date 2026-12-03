@@ -436,7 +436,7 @@ DWORD WINAPI initialize(void* module)
         // Reloaded retains this module until process exit. Keep engine and reader
         // state alive with the hooks and avoid audio or COM cleanup under the loader lock.
         auto* active = current.release();
-        log.write("[SparkingZeroAccess.Reloaded] Steam build 24953175 verified. Game-thread hooks active.");
+        log.write("[SparkingZeroAccess.Reloaded] Steam build 26908194 verified. Game-thread hooks active.");
         for (;;) {
             try {
                 active->logs.flush(log);

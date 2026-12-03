@@ -1,11 +1,8 @@
-Sparking Instinct for DRAGON BALL: Sparking! ZERO, version 0.2.7 beta
+Sparking Instinct for DRAGON BALL: Sparking! ZERO, version 0.2.8
 
 Buu420 made both movie audio descriptions and maintains this native Reloaded II mod.
 
-This package targets the 64-bit Steam game build 24953175, version
-3022.021.003.012.015. Check menu speech, the controls list, training
-prompts, battle gauges, story pages, and movie descriptions in your own
-game before relying on the preview.
+This package supports the 64-bit Steam game build 26908194.
 
 1. Install the Microsoft .NET 9 Desktop Runtime (x64) if prompted.
    https://dotnet.microsoft.com/download/dotnet/9.0
