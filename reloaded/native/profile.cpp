@@ -6,16 +6,16 @@
 
 namespace sparking {
 namespace {
-constexpr Address process_event_rva = 0x2eb3230;
-constexpr Address find_rva = 0x2edab00;
-constexpr Address get_objects_rva = 0x2ee3d20;
-constexpr Address weak_serial_rva = 0x2ec5a30;
-constexpr Address text_string_rva = 0x2c6c3b0;
-constexpr Address text_key_rva = 0x2c6d900;
-constexpr Address voice_component_rva = 0x2499430;
-constexpr Address destroy_text_rva = 0x2ec9ab0;
-constexpr Address free_rva = 0x2c38080;
-constexpr Address character_record_rva = 0x20590a0;
+constexpr Address process_event_rva = 0x2eb4f10;
+constexpr Address find_rva = 0x2edc7e0;
+constexpr Address get_objects_rva = 0x2ee5a00;
+constexpr Address weak_serial_rva = 0x2ec7710;
+constexpr Address text_string_rva = 0x2c6e0c0;
+constexpr Address text_key_rva = 0x2c6f610;
+constexpr Address voice_component_rva = 0x249aa30;
+constexpr Address destroy_text_rva = 0x2ecb790;
+constexpr Address free_rva = 0x2c39d90;
+constexpr Address character_record_rva = 0x2059100;
 
 template<std::size_t N>
 bool bytes_match(Address base, Address rva, const std::uint8_t (&expected)[N])
@@ -35,7 +35,7 @@ bool bound_image(Address base)
     if (!pe || pe->Signature != IMAGE_NT_SIGNATURE ||
         pe->FileHeader.Machine != IMAGE_FILE_MACHINE_AMD64 ||
         pe->OptionalHeader.Magic != IMAGE_NT_OPTIONAL_HDR64_MAGIC ||
-        pe->OptionalHeader.SizeOfImage != 0x9600000) return false;
+        pe->OptionalHeader.SizeOfImage != 0x9602000) return false;
 
     return bytes_match(base, tick_rva,
                        {0x48,0x8b,0xc4,0x44,0x88,0x40,0x18,0x53,0x57,0x41,0x54,0x41,0x56,0x48,0x81,0xec}) &&
@@ -61,17 +61,17 @@ bool bound_image(Address base)
 EngineApi engine_api(Address base)
 {
     EngineApi api{};
-    api.object_array = base + 0x8891aa0;
-    api.name_pool = base + 0x87f23c0;
-    api.name_ready = base + 0x87f213d;
-    api.object_class_slot = base + 0x886d9f8;
-    api.gc_active = base + 0x888ebab;
-    api.saving_package = base + 0x88915d8;
-    api.text_vtable = base + 0x6e95fd0;
+    api.object_array = base + 0x8894b20;
+    api.name_pool = base + 0x87f5440;
+    api.name_ready = base + 0x87f51bd;
+    api.object_class_slot = base + 0x8870a78;
+    api.gc_active = base + 0x8891c2b;
+    api.saving_package = base + 0x8894658;
+    api.text_vtable = base + 0x6e980d0;
     api.code_begin = base + 0x1000;
-    api.code_end = base + 0x628d6e7;
+    api.code_end = base + 0x628f367;
     // The chart and RT overview use different keys in this build's selection context.
-    api.episode_selection_slot = base + 0x8785278;
+    api.episode_selection_slot = base + 0x8788328;
     api.find = reinterpret_cast<decltype(api.find)>(base + find_rva);
     api.objects = reinterpret_cast<decltype(api.objects)>(base + get_objects_rva);
     api.serial = reinterpret_cast<decltype(api.serial)>(base + weak_serial_rva);

@@ -12,7 +12,7 @@ foreach ($moduleName in @('Microsoft.PowerShell.Management','Microsoft.PowerShel
 $SparkingReloadedModId = 'sparkingzero.accessibility.reloaded'
 $SparkingReloadedFolder = 'SparkingZeroAccess-Reloaded'
 $SparkingShipping = 'SparkingZERO\Binaries\Win64\SparkingZERO-Win64-Shipping.exe'
-$SparkingSupportedHash = 'AE935D29E34EB124F8DB64E6AB6373B59312CE5932E2E8EAEC613DC8CDC7C24C'
+$SparkingSupportedHash = '5A4E468183D620EE7F051373820C7F9B7FFFAADE3F23D7762F3DC0CD3F88688F'
 $SparkingLegacyStartupHash = 'BB8767F918C52A2AD055D2DE9BAFFD2478598643B9894F09ABD20D1F1FFD170C'
 $SparkingUtf8 = [Text.UTF8Encoding]::new($false, $true)
 
@@ -143,7 +143,7 @@ function Resolve-ReloadedGameRoot([string]$GameDirectory) {
 function Assert-SparkingExecutable([string]$GameRoot) {
     $exe = Get-SafeReloadedPath $GameRoot $SparkingShipping
     if ((Get-ReloadedHash $exe) -ne $SparkingSupportedHash) {
-        throw 'This Sparking Instinct package requires Steam game build 26908194.'
+        throw 'This Sparking Instinct package requires Steam game build 27320902.'
     }
     return $exe
 }

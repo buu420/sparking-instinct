@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.23)
-project(SparkingInstinct VERSION 0.2.8 LANGUAGES C CXX)
+project(SparkingInstinct VERSION 0.2.9 LANGUAGES C CXX)
 
 if(NOT MSVC OR NOT WIN32 OR NOT CMAKE_SIZEOF_VOID_P EQUAL 8)
     message(FATAL_ERROR "Build SparkingZeroAccess with MSVC for Windows x64.")
@@ -59,6 +59,13 @@ if(SPARKING_NETHOST_ROOT)
 endif()
 
 if(BUILD_TESTING)
+    set(SPARKING_TEST_GAME_EXE "" CACHE FILEPATH "Optional Steam shipping executable for the read-only profile test")
+    if(SPARKING_TEST_GAME_EXE)
+        add_executable(sparking_profile_test native/tests/profile_test.cpp native/profile.cpp)
+        target_link_libraries(sparking_profile_test PRIVATE sparking_executable sparking_engine)
+        add_test(NAME sparking_profile COMMAND sparking_profile_test "${SPARKING_TEST_GAME_EXE}")
+    endif()
+
     add_executable(sparking_dsound_forward_test autostart/tests/dsound_forward_test.cpp)
     target_link_libraries(sparking_dsound_forward_test PRIVATE dsound)
     add_executable(sparking_dsound_dynamic_test autostart/tests/dsound_forward_test.cpp)

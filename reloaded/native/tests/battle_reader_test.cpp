@@ -219,7 +219,7 @@ int main()
     data(player).outer = level;
     data(enemy).outer = level;
 
-    // Build 26908194 uses 0x715 to map logical Player 2 to the first gauge.
+    // Build 27320902 uses 0x715 to map logical Player 2 to the first gauge.
     store(instance, 0x70d, std::uint8_t{0});
     store(instance, 0x715, std::uint8_t{1});
     const auto main = add("SSMainGauge");
